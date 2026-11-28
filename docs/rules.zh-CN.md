@@ -1,8 +1,8 @@
 ---
 troy-doc: "rules"
 lang: "zh-CN"
-version: "4.3"
-updated: "2026-11-25"
+version: "4.4"
+updated: "2026-11-28"
 status: "Troy 已于 2026-11-08 批准"
 mirror-of: "rules.md"
 ---
@@ -36,13 +36,14 @@ mirror-of: "rules.md"
 | R14 | 只有带性能指标的接口才写性能测试。在固定的机器上运行，留出余量，和上一次的基线比较。 | 审查 | 测试经理 | troy-mode | 2026-11-07 |
 | R15 | 每个修过的 bug 都保留它的重现测试。 | 审查 | 测试经理 | troy-mode | 2026-11-07 |
 | R16 | 引入新的第三方依赖需要架构师批准。 | 审查 | 架构师。CI 会标出所有依赖文件的改动。 | troy-mode | 2026-11-07 |
-| R17 | 审查循环最多 3 轮，之后升级上报。 | 流程 | troy-mode | troy-mode | 2026-11-07 |
-| R18 | 前 3 个功能的 PR 1 和 PR 2 由 Troy 批准，方式是在聊天里回复或合并它们。在聊天里批准之后，由 Claude 合并。其他 PR 在检查和审查都通过后由 Claude 合并。什么时候全部交给 Claude 合并，由 Troy 决定。 | 流程 | troy-mode | troy-mode | 2026-11-07 |
+| R17 | 审查循环到 3 轮仍未达成一致时，由架构师裁定（如果这个循环就是架构师自己的审查，则由产品经理裁定），并把理由记在 PR 里。Troy 可以推翻裁定。 | 流程 | troy-mode | troy-mode | 2026-11-07 |
+| R18 | 前几个功能的 PR 1 和 PR 2 由 Troy 批准，方式是在聊天里回复或合并它们。在聊天里批准之后，由 Claude 合并。其他 PR 在检查和审查都通过后由 Claude 合并。什么时候全部交给 Claude 合并，由 Troy 决定。开启抽查后，后续功能的 PR 1 和 PR 2 也由 Claude 合并，有风险的除外。 | 流程 | troy-mode | troy-mode | 2026-11-07 |
 | R19 | commit 使用 Troy 全局 CLAUDE.md 里规定的邮箱。commit 信息、PR 标题和描述、PR 评论和评审、issue 以及发布说明不带任何 Claude 署名，也完全不提 Claude 或 Anthropic，除非 `.troy-mode/config.toml` 把署名检查模式设为 `trailers`。发到 GitHub 的文字在发出前检查，因为 GitHub 会保留每次编辑的历史。 | 硬 | Hook 和 CI。评论、评审、issue 和发布说明只由 hook 在发出前检查。 | troy-mode | 2026-11-07 |
 | R20 | 合并的文档和 PR 描述里没有模板标记或填写说明。 | 硬 | CI | troy-mode | 2026-11-07 |
-| R21 | 每个改动都通过从单独分支发起的 PR 进入 `main`。永远不要在 `main` 上提交、推送 `main`，或从 `main` 开 PR。 | 硬 | Hook 和 CI | troy-mode | 2026-11-07 |
+| R21 | 每个改动都通过从单独分支发起的 PR 进入 `main`。永远不要在 `main` 上提交、推送 `main`，或从 `main` 开 PR。 | 硬 | Hook，以及 troy-init 在 GitHub 允许时（公开仓库或付费套餐）给 `main` 加上的分支规则：只能通过 PR 改动，禁止强制推送和删除 | troy-mode | 2026-11-07 |
 | R22 | 每个接口设计、测试计划、需求和架构 PR 的描述都以给 Troy 的摘要开头，先中文后英文：对 Troy 有什么变化、需要 Troy 决定的每一件事及推荐，以及风险。每种语言最多 2,000 个字符（`.troy-mode/config.toml` 里的 `[summary] max_chars`），不含内部编号。 | 硬 | CI | troy-mode | 2026-11-14 |
 | R23 | 在 troy-mode 运行的命令里，Python 永远不从标准输入读取程序：不用 `python -`，不用 `python -i`，也不在没有脚本、`-c` 或 `-m` 的情况下运行 `python`，无论标准输入来自 heredoc、管道、`/dev/null`，还是什么都没有。这样的运行可能卡在 Python 的交互提示符上。把脚本写到 scratchpad 里的一个文件中，再用项目的 Python 运行这个文件。 | 硬 | Hook（命令启动前就拒绝） | troy-mode | 2026-11-25 |
+| R24 | 只有当 PR 的分支包含最新的 `origin/main`、并且检查在这个头提交上通过时，PR 才能合并。推送之后 `main` 变了的话，troy-mode 先 rebase、推送，再等一遍检查，这样两个各自通过的 PR 合在一起也不会弄坏 `main`。 | 流程 | troy-mode | troy-mode | 2026-11-28 |
 | P01 | 异常信息不能在 raise 里直接写成 f-string。先把信息赋给变量，例如 msg = f"..."，再 raise ValueError(msg)。 | 硬 | Lint（ruff EM102） | project | 2026-11-08 |
 | P02 | 已于 2026-11-08 停用。每条错误信息都要写出它说的是哪个文件。库直接抛出的 Python 自带异常也算在内：如果 Python 的信息里没有文件名，就捕获该异常，用同一类型重新抛出，并在信息里写上文件路径。与任何文件无关的错误不受此限，例如路径参数类型不对。 | 审查 | 无 | project | 2026-11-08 |
 
@@ -57,3 +58,4 @@ mirror-of: "rules.md"
 | 4.1 | 2026-11-14 | troy-mode 的规则更新到 troy-pstack 0.5.0。 |
 | 4.2 | 2026-11-17 | troy-mode 的规则更新到 tstack 0.7.0。 |
 | 4.3 | 2026-11-25 | troy-mode 的规则更新到 tstack 0.18.0。 |
+| 4.4 | 2026-11-28 | troy-mode 的规则更新到 tstack 0.21.0。 |
