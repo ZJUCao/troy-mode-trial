@@ -3,12 +3,13 @@
 # nobody changed from one someone edited. Do not edit it by hand.
 
 [plugin]
-version = "0.19.0"
+version = "0.21.0"
+commit = "47e975cbd0b85d9ab81f5d85d755263e9c23ad5c"
 
 [steps]
 setup = "2026-11-07"
 lang = "2026-11-07"
-upgrade = "2026-11-26"
+upgrade = "2026-11-28"
 
 [lang]
 name = "python"
@@ -58,18 +59,18 @@ name = "python"
 ".troy-mode/templates/changelog.zh-CN.md" = "71e6b72e585a60d677de954ae4c59ae2076a81ba49a11ea26d773ca9994b7419"
 ".troy-mode/templates/device-test-issue.md" = "526c6f8b98c8daa6c415fe9ca0dc477c587c8d4b30fe2856d14a6a8aac9998a8"
 ".troy-mode/templates/escalation.md" = "f7eb4983b586791f2d50281e135363832bb33be394e3eee2266e9ac629b43689"
-".troy-mode/templates/feature-design.md" = "519daa48816ea846c9337dc269d2a793d8879afca2e6e11af21b0cb7e69b00c9"
-".troy-mode/templates/feature-design.zh-CN.md" = "9f94c08e6dcd24955b3ec472c96839aa24e2ab4a10980fa1044606d06684d720"
+".troy-mode/templates/feature-design.md" = "7620c293656d30fb15cbd0a441ecbaecdb62c7cde901bdfbe0090afa9b281c17"
+".troy-mode/templates/feature-design.zh-CN.md" = "57b6cf7852d475d6bdc55adf7fa8f979ad11a60e5251114195751320f1ddd4b9"
 ".troy-mode/templates/idea-issue.md" = "5928e5d8e2274b61ecd877a1cb012e64cbab17bbf73634411abfe4ef639b8c22"
 ".troy-mode/templates/progress-issue.md" = "a19baf4b00e2f1d8ec337335e4d872eb7e3bccf2b4ec413e7fbacaf841d64b5e"
 ".troy-mode/templates/progress.md" = "7a74f0de6b9d581ce408a2c7a36e1e99606634315de0b44bcf44365a88fed45e"
 ".troy-mode/templates/pull-request.md" = "b37d623f08f7429580fd887a1eb2708a6a72e610764aa9d8ceca8ef468427684"
 ".troy-mode/templates/requirements.md" = "51dc2dc82cc38a45c27de6720a7b2d82cea6039ae7bf518e7df1b75b79bc24ec"
 ".troy-mode/templates/requirements.zh-CN.md" = "34a7a41c72148a2d931a8321a885c60212bc5dfddde8a0ba45d42348087e16d6"
-".troy-mode/templates/rules.md" = "137f33abb17e6f26cf07da271eb33737ac3fc808feb72a10cd342183a4e8596b"
-".troy-mode/templates/rules.zh-CN.md" = "9f0c1835048524462abc00861133b3a1916e5ec5a730a690bf4f1a16c3350608"
+".troy-mode/templates/rules.md" = "50a93e9b259b34784124a52bbb7051e1b819ae5ed0b21a456ec0e77ac7484b2f"
+".troy-mode/templates/rules.zh-CN.md" = "385b12aba94178ac13189c7a345d269f0eba2315c869e80dfdb30e4045e643df"
 ".troy-mode/templates/summary-for-troy.md" = "a9900a3be42ab7f1f897a0888677160a8e29c0a70db0b43211db0d12782b0dae"
-".troy-mode/templates/test-plan.md" = "a0faad17ee70b9ac39c94074743ebb6b1c145e4841b9cf7607e156e3b09ae1e1"
-".troy-mode/templates/test-plan.zh-CN.md" = "2fa5309f8c7b7ff9eadfd8dbc38884585e35006b4011638ae49652fab77e8c36"
+".troy-mode/templates/test-plan.md" = "451ab6c6d4a0d5c69cb76a533a3d9e4d107221ce826dced0b0b3db4e96faa108"
+".troy-mode/templates/test-plan.zh-CN.md" = "e8b3eea12f82309f97f4fd4e673cd46b75c6ccc17594e453ed6b3e30c81281ca"
 ".troy-mode/templates/version-test-plan.md" = "cbf462466a0293f9528a097d71d55644a82e7ac71884a21604100a18a665a068"
 ".troy-mode/templates/version-test-plan.zh-CN.md" = "2d0169d466363ea8a199431543efc342ea2a801a632af9afe22615fc44572e33"

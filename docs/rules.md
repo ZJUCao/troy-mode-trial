@@ -1,8 +1,8 @@
 ---
 troy-doc: "rules"
 lang: "en"
-version: "4.3"
-updated: "2026-11-25"
+version: "4.4"
+updated: "2026-11-28"
 status: "Approved by Troy on 2026-11-08"
 mirror: "rules.zh-CN.md"
 ---
@@ -36,13 +36,14 @@ mirror: "rules.zh-CN.md"
 | R14 | Only interfaces with a performance target get performance tests. They run on a fixed machine, with a margin, against the previous baseline. | Review | Test Manager | troy-mode | 2026-11-07 |
 | R15 | Every fixed bug keeps its reproduction test. | Review | Test Manager | troy-mode | 2026-11-07 |
 | R16 | A new third-party dependency needs the Architect's approval. | Review | Architect. CI flags every change to dependency files. | troy-mode | 2026-11-07 |
-| R17 | A review loop stops at 3 rounds and escalates. | Process | troy-mode | troy-mode | 2026-11-07 |
-| R18 | Troy approves PR 1 and PR 2 of the first 3 features, in chat or by merging them. After an approval in chat, Claude merges them. Claude merges every other PR once its checks and reviews pass. Troy decides when Claude merges everything. | Process | troy-mode | troy-mode | 2026-11-07 |
+| R17 | At 3 review rounds without agreement, the Architect, or the Product Manager when the loop is the Architect's own review, rules and records the reason in the PR. Troy can overturn the ruling. | Process | troy-mode | troy-mode | 2026-11-07 |
+| R18 | Troy approves PR 1 and PR 2 of the first features, in chat or by merging them. After an approval in chat, Claude merges them. Claude merges every other PR once its checks and reviews pass. Troy decides when Claude merges everything. With spot checks on, Claude also merges PR 1 and PR 2 of later features, except a risky one. | Process | troy-mode | troy-mode | 2026-11-07 |
 | R19 | Commits use the email in Troy's global CLAUDE.md. Commit messages, PR titles and descriptions, PR comments and reviews, issues, and release notes carry no Claude attribution and do not mention Claude or Anthropic at all, unless `.troy-mode/config.toml` sets the attribution mode to `trailers`. Text for GitHub is checked before it is posted, because GitHub keeps the history of every edit. | Hard | Hook and CI. Only the hook checks comments, reviews, issues, and release notes, before they are posted. | troy-mode | 2026-11-07 |
 | R20 | A merged document or PR description holds no template markers or template guidance. | Hard | CI | troy-mode | 2026-11-07 |
-| R21 | Every change reaches `main` through a PR from its own branch. Never commit on `main`, push `main`, or open a PR from `main`. | Hard | Hook and CI | troy-mode | 2026-11-07 |
+| R21 | Every change reaches `main` through a PR from its own branch. Never commit on `main`, push `main`, or open a PR from `main`. | Hard | Hook, and a branch rule on `main` that troy-init adds where GitHub allows it (a public repository, or a paid plan): changes only through PRs, no force pushes, no deletion | troy-mode | 2026-11-07 |
 | R22 | The description of every interface design, test plan, requirements, and architecture PR opens with a summary for Troy, in Chinese and then English: what changes for Troy, each point Troy decides with a recommendation, and the risks. Each language has at most 2,000 characters (`[summary] max_chars` in `.troy-mode/config.toml`) and holds no internal IDs. | Hard | CI | troy-mode | 2026-11-14 |
 | R23 | In a command that troy-mode runs, Python never reads its program from standard input: no `python -`, no `python -i`, and no `python` without a script, `-c`, or `-m`, whatever feeds standard input (a heredoc, a pipe, `/dev/null`, or nothing). Such a run can hang at Python's interactive prompt. Write the script to a file in the scratchpad and run that file with the project's Python. | Hard | Hook (refuses the command before it starts) | troy-mode | 2026-11-25 |
+| R24 | A PR merges only when its branch holds the latest `origin/main` and its checks passed on that head commit. When `main` has moved since the push, troy-mode rebases, pushes, and waits for the checks again, so two PRs that pass alone never break `main` together. | Process | troy-mode | troy-mode | 2026-11-28 |
 | P01 | An exception message is never an f-string written inside the raise. Build the message in a variable first, for example msg = f"...", then raise ValueError(msg). | Hard | Lint (ruff EM102) | project | 2026-11-08 |
 | P02 | Retired on 2026-11-08. Every error message says which file it is about. This includes Python's own exceptions that the library lets through: if Python's message does not name the file, catch the exception and raise the same type again with the file's path in its message. An error that is about no file, such as a path argument of the wrong type, is exempt. | Review | None | project | 2026-11-08 |
 
@@ -57,3 +58,4 @@ mirror: "rules.zh-CN.md"
 | 4.1 | 2026-11-14 | troy-mode's rules brought up to troy-pstack 0.5.0. |
 | 4.2 | 2026-11-17 | troy-mode's rules brought up to tstack 0.7.0. |
 | 4.3 | 2026-11-25 | troy-mode's rules brought up to tstack 0.18.0. |
+| 4.4 | 2026-11-28 | troy-mode's rules brought up to tstack 0.21.0. |
